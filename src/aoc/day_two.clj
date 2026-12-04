@@ -2,6 +2,7 @@
   (:require [clojure.string :as str]))
 
 (def rainbow "roygbv")
+(def long-rainbow "rvbgyo")
 
 (defn find-distance
   [position destination]
@@ -21,7 +22,17 @@
         [final-position distance-traveled] (reduce reducer ["r" 0] prepped-instructions)]
     (println [final-position distance-traveled])))
 
+
+(defn -part2
+  []
+  (let [instructions (str/split (str/trim (slurp "resources/day_two_input.txt")) #"")
+        long-sorted-instructions (sort-by #(str/index-of long-rainbow %) instructions)
+        prepped-instructions (map (fn [x] [x 0]) long-sorted-instructions) ; mapping into simple arrays to hold functional "memory"
+        [final-position distance-traveled] (reduce reducer ["r" 0] prepped-instructions)]
+    (println [final-position distance-traveled])))
+
 (comment
   (-part1)
+  (-part2)
   (find-distance "v" "b")
   (reducer ["r" 0] ["y" 0]))
