@@ -14,3 +14,4 @@ pom.xml.asc
 repl.calva-repl
 .clj-kondo
 .lsp
+resources
